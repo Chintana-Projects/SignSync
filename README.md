@@ -526,3 +526,10 @@ Developed with the goal of making sign language learning more accessible through
 <p align="center">
   <strong>🤟 Bridging Communication Through AI-Powered Learning</strong>
 </p>
+
+# 🎥 Demonstration vedio
+
+
+https://github.com/user-attachments/assets/b4304c32-28eb-45c2-a562-f6709623f496
+
+
