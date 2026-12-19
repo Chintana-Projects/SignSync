@@ -532,4 +532,22 @@ Developed with the goal of making sign language learning more accessible through
 
 https://github.com/user-attachments/assets/b4304c32-28eb-45c2-a562-f6709623f496
 
+## ✅ Production Deployment & Verification
+
+SignSync AI has been successfully deployed and tested in the production environment.
+
+### 🌐 Live Application
+
+- **Frontend:** https://sign-sync-six.vercel.app
+- **Backend:** https://signsync-backend-7m43.onrender.com
+- 
+### 🚀 Deployment Status
+
+| Component | Platform | Status |
+|---|---|---|
+| Frontend | Vercel | ✅ Deployed |
+| Backend | Render | ✅ Running |
+| Database | Neon PostgreSQL | ✅ Connected |
+| Authentication | Role-Based Access | ✅ Verified |
+| AI Recognition | Machine Learning Model | ✅ Working |
 
