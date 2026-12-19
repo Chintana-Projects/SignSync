@@ -515,17 +515,6 @@ This project was developed as part of an academic software engineering initiativ
 
 ---
 
-# 🤝 Contributors
-
-### Chintana Projects
-
-Developed with the goal of making sign language learning more accessible through Artificial Intelligence and Modern Educational Technology.
-
----
-
-<p align="center">
-  <strong>🤟 Bridging Communication Through AI-Powered Learning</strong>
-</p>
 
 # 🎥 Demonstration vedio
 
