@@ -83,7 +83,7 @@ export default function CertificationSession() {
 
             const response =
                 await fetch(
-                    `http://127.0.0.1:8000/certification/${certificationId}/frame`,
+                    `https://signsync-backend-7m43.onrender.com/certification/${certificationId}/frame`,
                     {
                         method: "POST",
 
@@ -279,7 +279,7 @@ export default function CertificationSession() {
 
                 const response =
                     await fetch(
-                        `http://127.0.0.1:8000/certification/${certificationId}/submit?predicted_letter=${stablePrediction.prediction}&confidence=${stablePrediction.confidence}`,
+                        `https://signsync-backend-7m43.onrender.com/certification/${certificationId}/submit?predicted_letter=${stablePrediction.prediction}&confidence=${stablePrediction.confidence}`,
                         {
                             method: "POST"
                         }

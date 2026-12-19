@@ -14,7 +14,7 @@ export default function Leaderboard() {
     const fetchLeaderboard = async () => {
         try {
             const response = await fetch(
-                "http://127.0.0.1:8000/leaderboard"
+                "https://signsync-backend-7m43.onrender.com/leaderboard"
             );
 
             const data = await response.json();

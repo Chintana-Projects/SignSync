@@ -1,4 +1,4 @@
-const API_URL = "http://127.0.0.1:8000/lessons";
+const API_URL = "https://signsync-backend-7m43.onrender.com/lessons";
 
 export const getLessons = async () => {
     const res = await fetch(`${API_URL}/`);

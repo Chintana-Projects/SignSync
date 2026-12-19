@@ -41,7 +41,7 @@ function AdminAnalytics() {
         try {
 
             const response = await fetch(
-                "http://127.0.0.1:8000/admin/analytics"
+                "https://signsync-backend-7m43.onrender.com/admin/analytics"
             );
 
             const data = await response.json();

@@ -41,7 +41,7 @@ useEffect(() => {
         try {
 
             const response = await fetch(
-                "http://localhost:8000/health"
+                "https://signsync-backend-7m43.onrender.com/health"
             );
 
             if (response.ok) {

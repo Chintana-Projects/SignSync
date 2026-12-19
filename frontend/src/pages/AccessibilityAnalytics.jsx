@@ -22,7 +22,7 @@ export default function AccessibilityAnalytics() {
                 setError("");
 
                 const response = await fetch(
-                    "http://localhost:8000/instructor/dashboard"
+                    "https://signsync-backend-7m43.onrender.com/instructor/dashboard"
                 );
 
                 if (!response.ok) {

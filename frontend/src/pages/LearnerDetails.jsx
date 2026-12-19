@@ -22,7 +22,7 @@ export default function LearnerDetails() {
                 setError("");
 
                 const response = await fetch(
-                    `http://localhost:8000/instructor/students/${encodeURIComponent(
+                    `https://signsync-backend-7m43.onrender.com/instructor/students/${encodeURIComponent(
                         learnerId
                     )}`
                 );

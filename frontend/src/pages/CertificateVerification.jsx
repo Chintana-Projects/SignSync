@@ -10,7 +10,7 @@ export default function CertificateVerification() {
     async function verifyCertificate() {
         try {
             const response = await fetch(
-                `http://127.0.0.1:8000/certificate/verify/${certificateId}`
+                `https://signsync-backend-7m43.onrender.com/certificate/verify/${certificateId}`
             );
 
             const data =

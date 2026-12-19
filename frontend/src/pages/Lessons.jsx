@@ -100,7 +100,7 @@ export default function Lessons() {
                 );
 
                 const response = await fetch(
-                    "http://127.0.0.1:8000/dashboard",
+                    "https://signsync-backend-7m43.onrender.com/dashboard",
                     {
                         method: "GET",
 
@@ -254,7 +254,7 @@ export default function Lessons() {
 
             const response =
                 await fetch(
-                    `http://127.0.0.1:8000/practice/lesson/${letter}`
+                    `https://signsync-backend-7m43.onrender.com/practice/lesson/${letter}`
                 );
 
 
@@ -325,7 +325,7 @@ export default function Lessons() {
 
             const response =
     await fetch(
-        `http://127.0.0.1:8000/practice/start/${lessonId}`,
+        `https://signsync-backend-7m43.onrender.com/practice/start/${lessonId}`,
         {
             method: "POST",
             headers: {
@@ -711,7 +711,7 @@ if (data.next_practice) {
 
             const response =
                 await fetch(
-                    `http://127.0.0.1:8000/practice/${session.session_id}/end`,
+                    `https://signsync-backend-7m43.onrender.com/practice/${session.session_id}/end`,
                     {
                         method: "POST"
                     }

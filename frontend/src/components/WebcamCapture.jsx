@@ -140,7 +140,7 @@ function WebcamCapture({
         try {
 
             const response = await fetch(
-                `http://127.0.0.1:8000/practice/${sessionId}/frame`,
+                `https://signsync-backend-7m43.onrender.com/practice/${sessionId}/frame`,
                 {
                     method: "POST",
 
@@ -660,7 +660,7 @@ function WebcamCapture({
         try {
 
             const response = await fetch(
-                `http://127.0.0.1:8000/practice/${sessionId}/attempt`,
+                `https://signsync-backend-7m43.onrender.com/practice/${sessionId}/attempt`,
                 {
                     method: "POST",
 

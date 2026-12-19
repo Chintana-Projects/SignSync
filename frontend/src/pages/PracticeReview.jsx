@@ -63,7 +63,7 @@ function PracticeReview({
 
 
             const response = await fetch(
-                `http://127.0.0.1:8000/review/${sessionId}`
+                `https://signsync-backend-7m43.onrender.com/review/${sessionId}`
             );
 
 

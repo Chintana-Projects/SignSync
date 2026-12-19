@@ -33,13 +33,13 @@ const [certificate, setCertificate] = useState(null);
         async function loadStatus() {
             try {
                 const response = await fetch(
-                    `http://127.0.0.1:8000/certification/status/${studentId}`
+                    `https://signsync-backend-7m43.onrender.com/certification/status/${studentId}`
                 );
 
                 const data = await response.json();
                 if (data.certificate_id) {
     const certResponse = await fetch(
-        `http://127.0.0.1:8000/certificate/verify/${data.certificate_id}`
+        `https://signsync-backend-7m43.onrender.com/certificate/verify/${data.certificate_id}`
     );
 
     const certData = await certResponse.json();
@@ -102,7 +102,7 @@ const assessments = [
             }
 
             const response = await fetch(
-                `http://127.0.0.1:8000/certification/start/${user.id}`,
+                `https://signsync-backend-7m43.onrender.com/certification/start/${user.id}`,
                 {
                     method: "POST"
                 }

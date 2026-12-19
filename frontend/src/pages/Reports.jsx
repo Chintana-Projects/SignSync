@@ -38,7 +38,7 @@ export default function Reports() {
                 );
 
                 const response = await fetch(
-    `http://127.0.0.1:8000/assessment/report/${studentId}`
+    `https://signsync-backend-7m43.onrender.com/assessment/report/${studentId}`
 );
 
                 if (!response.ok) {
@@ -266,7 +266,7 @@ const downloadReport = async () => {
     try {
 
         const response = await fetch(
-    `http://127.0.0.1:8000/assessment/report/${studentId}/export`
+    `https://signsync-backend-7m43.onrender.com/assessment/report/${studentId}/export`
 );
 
         if (!response.ok) {

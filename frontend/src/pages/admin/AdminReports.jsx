@@ -12,7 +12,7 @@ export default function AdminReports() {
             setDownloading(true);
 
             const response = await fetch(
-                "http://127.0.0.1:8000/admin/reports/export"
+                "https://signsync-backend-7m43.onrender.com/admin/reports/export"
             );
 
             if (!response.ok) {

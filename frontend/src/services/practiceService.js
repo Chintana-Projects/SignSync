@@ -1,4 +1,4 @@
-const API_URL = "http://localhost:8000";
+const API_URL = "https://signsync-backend-7m43.onrender.com";
 
 export async function getStudentProgress(studentId) {
     try {

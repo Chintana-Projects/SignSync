@@ -5,7 +5,7 @@ from app.ai.hand_tracking.hand_detector import HandDetector
 from app.ai.gesture_recognition.landmark_converter import LandmarkConverter
 
 
-API_URL = "http://127.0.0.1:8000"
+API_URL = "https://signsync-backend-7m43.onrender.com"
 
 
 def main():
