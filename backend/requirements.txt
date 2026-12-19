@@ -16,3 +16,4 @@ mediapipe==0.10.21
 Pillow==12.3.0
 reportlab==5.0.0
 python-socketio==5.16.4
+openpyxl
