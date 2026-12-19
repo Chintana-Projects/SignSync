@@ -2,7 +2,7 @@
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
-import "../styles/AccessibilityTrainer.css";
+import "../styles/accessibilityTrainer.css";
 
 export default function AccessibilityTrainer() {
     const navigate = useNavigate();
