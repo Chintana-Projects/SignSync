@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-
+import api from "../services/api";
 import {
     LineChart,
     Line,
@@ -40,11 +40,9 @@ function AdminAnalytics() {
 
         try {
 
-            const response = await fetch(
-                "https://signsync-backend-7m43.onrender.com/admin/analytics"
-            );
+            const response = await api.get("/admin/analytics");
 
-            const data = await response.json();
+const data = response.data;
 
             if (data.success) {
                 setAnalytics(data.analytics);
@@ -86,7 +84,7 @@ function AdminAnalytics() {
 
             <h1>
                 📊 Platform Analytics
-                
+
             </h1>
 
             {/* ========================= */}

@@ -1,6 +1,6 @@
 import { FaPlay } from "react-icons/fa";
 import { useState, useEffect } from "react";
-
+import "../styles/Lessons.css";
 
 import "../styles/Layout.css";
 import "../styles/Cards.css";
@@ -9,7 +9,7 @@ import PracticeLayout from "../components/practice/PracticeLayout";
 import PracticeReview from "../pages/PracticeReview";
 
 import { useAuth } from "../context/AuthContext";
-
+const API_URL = import.meta.env.VITE_API_URL || "http://127.0.0.1:8000";
 
 export default function Lessons() {
 
@@ -100,7 +100,7 @@ export default function Lessons() {
                 );
 
                 const response = await fetch(
-                    "https://signsync-backend-7m43.onrender.com/dashboard",
+                    `${API_URL}/dashboard`,
                     {
                         method: "GET",
 
@@ -131,35 +131,42 @@ export default function Lessons() {
                 // LOAD COMPLETED LETTERS
                 // -----------------------------------------
 
-                const completed =
-                    Array.isArray(
-                        data.completed_letters
-                    )
-                        ? data.completed_letters
-                        : [];
-
-
-                setCompletedLetters(
-                    completed
-                );
-
-
                 // -----------------------------------------
-                // LOAD CURRENT LETTER
-                // -----------------------------------------
+// LOAD LEARNER PROFILE
+// -----------------------------------------
 
-                if (
-                    data.current_letter &&
-                    isValidAlphabet(
-                        data.current_letter
-                    )
-                ) {
+const profile = data.profile || {};
 
-                    setSelectedLetter(
-                        data.current_letter
-                    );
+// -----------------------------------------
+// LOAD COMPLETED LETTERS
+// -----------------------------------------
 
-                }
+const completed = Array.isArray(
+    profile.completed_letters
+)
+    ? profile.completed_letters
+    : [];
+
+setCompletedLetters(completed);
+
+// -----------------------------------------
+// LOAD CURRENT LETTER
+// -----------------------------------------
+
+if (
+    profile.current_letter &&
+    isValidAlphabet(profile.current_letter)
+) {
+    setSelectedLetter(profile.current_letter);
+}
+
+console.log("COMPLETED LETTERS:", completed);
+
+console.log(
+    "PROGRESS:",
+    completed.length,
+    "/ 26"
+);
 
 
                 console.log(
@@ -254,7 +261,7 @@ export default function Lessons() {
 
             const response =
                 await fetch(
-                    `https://signsync-backend-7m43.onrender.com/practice/lesson/${letter}`
+                    `${API_URL}/practice/lesson/${letter}`
                 );
 
 
@@ -325,7 +332,7 @@ export default function Lessons() {
 
             const response =
     await fetch(
-        `https://signsync-backend-7m43.onrender.com/practice/start/${lessonId}`,
+        `${API_URL}/practice/start/${lessonId}`,
         {
             method: "POST",
             headers: {
@@ -659,7 +666,7 @@ if (data.session) {
 }
 
 
-    
+
 
 
         // ------------------------------------------
@@ -711,7 +718,7 @@ if (data.next_practice) {
 
             const response =
                 await fetch(
-                    `https://signsync-backend-7m43.onrender.com/practice/${session.session_id}/end`,
+                    `${API_URL}/practice/${session.session_id}/end`,
                     {
                         method: "POST"
                     }
@@ -1202,14 +1209,7 @@ if (data.next_practice) {
                     ALPHABET GRID
                 ===================================== */}
 
-                <div
-                    style={{
-                        display: "grid",
-                        gridTemplateColumns:
-                            "repeat(13, 1fr)",
-                        gap: "12px"
-                    }}
-                >
+                <div className="alphabet-grid">
 
                     {alphabets.map(letter => {
 
@@ -1281,7 +1281,7 @@ if (data.next_practice) {
                                     </span>
 
 
-                                    
+
 
                                 </div>
 
@@ -1416,7 +1416,7 @@ if (data.next_practice) {
                     </div>
 
 
-                    
+
 
                 </div>
 

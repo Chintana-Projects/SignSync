@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "../styles/leaderboard.css";
-
+import api from "../services/api";
 export default function Leaderboard() {
     const [leaders, setLeaders] = useState([]);
     const [loading, setLoading] = useState(true);
@@ -12,23 +12,21 @@ export default function Leaderboard() {
     }, []);
 
     const fetchLeaderboard = async () => {
-        try {
-            const response = await fetch(
-                "https://signsync-backend-7m43.onrender.com/leaderboard"
-            );
+    try {
+        const response = await api.get("/leaderboard");
 
-            const data = await response.json();
+        const data = response.data;
 
-            setLeaders(data || []);
-        } catch (error) {
-            console.error(
-                "Failed to load leaderboard:",
-                error
-            );
-        } finally {
-            setLoading(false);
-        }
-    };
+        setLeaders(data || []);
+    } catch (error) {
+        console.error(
+            "Failed to load leaderboard:",
+            error
+        );
+    } finally {
+        setLoading(false);
+    }
+};
 
     return (
         <div

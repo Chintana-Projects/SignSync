@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "../styles/allLearners.css";
-
+import api from "../services/api";
 export default function AllLearners() {
 useEffect(() => {
 
@@ -9,15 +9,9 @@ useEffect(() => {
 
         try {
 
-            const response = await fetch(
-                "https://signsync-backend-7m43.onrender.com/instructor/dashboard"
-            );
+            const response = await api.get("/instructor/dashboard");
 
-            if (!response.ok) {
-                throw new Error();
-            }
-
-            const data = await response.json();
+const data = response.data;
 
             setLearners(
                 Array.isArray(data.students)

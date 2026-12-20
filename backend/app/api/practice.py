@@ -348,12 +348,13 @@ def record_attempt(
     try:
 
         result = assessment_service.record_attempt(
-            db=db,
-            session_id=session_id,
-            landmarks=request.landmarks,
-            stable_prediction=request.stable_prediction,
-            motion_metrics=request.motion_metrics
-        )
+    db=db,
+    session_id=session_id,
+    landmarks=request.landmarks,
+    stable_prediction=request.stable_prediction,
+    motion_metrics=request.motion_metrics,
+    attempt_id=request.attempt_id
+)
 
     except ValueError as e:
 

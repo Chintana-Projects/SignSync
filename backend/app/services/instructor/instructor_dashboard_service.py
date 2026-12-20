@@ -123,7 +123,7 @@ class InstructorDashboardService:
     profile.get("student_id"),
     profile.get("certified")
 )
-                
+
 
             if profile.get("certified", False):
                 print("ADDING CERTIFIED")
@@ -140,7 +140,7 @@ class InstructorDashboardService:
                 advanced_count += 1
             elif level == "Professional":
                 professional_count += 1
-                
+
 
             # -------------------------------------------------
             # Completed Letters
@@ -212,7 +212,7 @@ class InstructorDashboardService:
     "student_id": student_id,
 
     "student_name": student_name,
-    
+
 
                 "current_letter": profile.get(
                     "current_letter",
@@ -390,6 +390,7 @@ class InstructorDashboardService:
         Returns detailed learning information
         for one student.
         """
+        self.learner_profile_service.load_profiles()
 
         profile = (
             self.learner_profile_service

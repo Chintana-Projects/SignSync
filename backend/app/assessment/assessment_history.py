@@ -1,12 +1,9 @@
-import json
-import os
 from datetime import datetime
 
-
+from app.database.progress_store import ProgressStore
 class AssessmentHistory:
 
-    def __init__(self, history_file="app/database/assessment_history.json"):
-        self.history_file = history_file
+    def __init__(self, history_file=None):
         self.history = []
         self.load_history()
 
@@ -15,32 +12,17 @@ class AssessmentHistory:
     # ===========================================
 
     def load_history(self):
-        if os.path.exists(self.history_file):
-            try:
-                with open(self.history_file, "r") as file:
-                    self.history = json.load(file)
-            except Exception as e:
-                print(f"Error loading assessment history: {e}")
-                self.history = []
-        else:
-            self.history = []
-
-    # ===========================================
-    # SAVE HISTORY
-    # ===========================================
-
-    def save_history(self):
         try:
-            directory = os.path.dirname(self.history_file)
-
-            if directory:
-                os.makedirs(directory, exist_ok=True)
-
-            with open(self.history_file, "w") as file:
-                json.dump(self.history, file, indent=4)
+            self.history = ProgressStore.load_assessments()
+            print(
+            "Assessment history loaded from Neon:",
+            len(self.history)
+        )
 
         except Exception as e:
-            print(f"Error saving assessment history: {e}")
+            print("Neon assessment loading failed:", e)
+            raise
+
 
     # ===========================================
     # ADD ASSESSMENT
@@ -81,9 +63,8 @@ class AssessmentHistory:
         if assessment_id:
 
             for item in self.history:
-
-                if item.get("assessment_id") == assessment_id:
-                    return item
+                if str(item.get("assessment_id")) == str(assessment_id):
+                    return None
 
         # -------------------------------------------
         # Preserve provided timestamp
@@ -127,7 +108,23 @@ class AssessmentHistory:
         # Add record to history
         # -------------------------------------------
 
-        self.history.append(saved_record)
+                # -------------------------------------------
+        # Add record to history
+        # -------------------------------------------
+
+        saved = ProgressStore.save_assessment(saved_record)
+
+        if saved:
+            # New assessment successfully inserted
+            self.history.append(saved_record)
+            result_record = saved_record
+
+        else:
+            # Assessment already exists in database.
+            # Reload to get the existing record.
+
+            self.load_history()
+            return None
 
         # -------------------------------------------
         # Limit history
@@ -142,7 +139,7 @@ class AssessmentHistory:
         # Always save updated history
         # -------------------------------------------
 
-        self.save_history()
+
 
         # -------------------------------------------
         # Debug information
@@ -157,14 +154,13 @@ class AssessmentHistory:
         print("Correct:", saved_record.get("correct"))
         print("Total history records:", len(self.history))
         print("===================================\n")
-
-        return saved_record
-
+        return result_record
     # ===========================================
     # GET ALL ASSESSMENTS
     # ===========================================
 
     def get_all(self):
+        self.load_history()
         return self.history
 
     # ===========================================
@@ -225,9 +221,3 @@ class AssessmentHistory:
     # ===========================================
     # CLEAR HISTORY
     # ===========================================
-
-    def clear(self):
-
-        self.history.clear()
-
-        self.save_history()

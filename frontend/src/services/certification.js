@@ -1,16 +1,6 @@
-const API =
-    "https://signsync-backend-7m43.onrender.com";
+import api from "./api";
 
 export async function startCertification() {
-
-    const response =
-        await fetch(
-            `${API}/certification/start`,
-            {
-                method: "POST"
-            }
-        );
-
-    return await response.json();
-
+    const response = await api.post("/certification/start");
+    return response.data;
 }

@@ -50,6 +50,33 @@ export default function StudentDashboard() {
                 setDashboard(data);
 
                 console.log("Dashboard:", data);
+                console.log(
+    "========== AI RECOMMENDATION DEBUG =========="
+);
+
+console.log(
+    "Recommendations:",
+    JSON.stringify(data.recommendations, null, 2)
+);
+
+console.log(
+    "Completed Letters:",
+    data.profile?.completed_letters
+);
+
+console.log(
+    "Alphabet Mastery:",
+    data.profile?.alphabet_mastery
+);
+
+console.log(
+    "Learning State:",
+    data.learning_state
+);
+
+console.log(
+    "============================================="
+);
 
             } catch (err) {
 
@@ -194,7 +221,7 @@ export default function StudentDashboard() {
 
     /* ============================================
        ALPHABET PROGRESS
-       
+
        IMPORTANT:
        Do NOT rely only on profile.completed_letters.
 
@@ -202,31 +229,21 @@ export default function StudentDashboard() {
        have really been practiced/mastered.
     ============================================ */
 
-    const masteredLetters = Object.entries(
-        alphabetMastery
-    )
-        .filter(([letter, data]) => {
+    /* ============================================
+   ALPHABET PROGRESS
+============================================ */
 
-            const accuracy = Number(
-                data?.accuracy ?? 0
-            );
+const completedLettersList = Array.isArray(
+    profile.completed_letters
+)
+    ? profile.completed_letters
+    : [];
 
-            const attempts = Number(
-                data?.attempts ?? 0
-            );
-
-            return (
-                attempts > 0 &&
-                accuracy >= 80
-            );
-
-        })
-        .map(([letter]) => letter);
 
 
     /* ============================================
        PRACTICED LETTERS
-       
+
        Any letter with actual attempts is considered
        practiced.
     ============================================ */
@@ -251,7 +268,7 @@ export default function StudentDashboard() {
     ============================================ */
 
     const completedLetters =
-        masteredLetters.length;
+    completedLettersList.length;
 
     const practicedLetters =
         practicedLettersList.length;
@@ -259,9 +276,9 @@ export default function StudentDashboard() {
 
     /* ============================================
        ALPHABET COMPLETION
-       
+
        Based on mastered letters out of 26.
-       
+
        Example:
        4 / 26 = 15.38%
        Displayed as 15%
@@ -318,9 +335,9 @@ export default function StudentDashboard() {
     );
 
     console.log(
-        "Mastered Letters:",
-        masteredLetters
-    );
+    "Completed Letters:",
+    completedLettersList
+);
 
     console.log(
         "Practiced Letters:",
@@ -390,7 +407,7 @@ export default function StudentDashboard() {
 
                         {/* ==========================
                             LESSONS
-                            
+
                             Based on mastered letters
                             instead of stale
                             profile.completed_letters
@@ -484,10 +501,9 @@ export default function StudentDashboard() {
                 <section style={sectionStyle}>
 
                     <AlphabetMasteryTable
-                        alphabetMastery={
-                            alphabetMastery
-                        }
-                    />
+    alphabetMastery={alphabetMastery}
+    completedLetters={completedLettersList}
+/>
 
                 </section>
 
@@ -514,10 +530,9 @@ export default function StudentDashboard() {
                 <section style={sectionStyle}>
 
                     <RecommendationCard
-                        recommendations={
-                            dashboard.recommendations || []
-                        }
-                    />
+    nextPractice={dashboard.next_practice}
+    recommendations={dashboard.recommendations || []}
+/>
 
                 </section>
 

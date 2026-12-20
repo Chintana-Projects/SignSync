@@ -37,6 +37,11 @@ class LandmarkRequest(BaseModel):
     motion_metrics: Optional[Dict[str, Any]] = Field(
         default={}
     )
+    attempt_id: Optional[str] = Field(
+    default=None,
+    min_length=1,
+    max_length=100
+)
 
 
 

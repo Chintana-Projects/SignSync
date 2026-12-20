@@ -2,7 +2,7 @@ import { useLocation, useNavigate } from "react-router-dom";
 import { useState, useRef, useEffect } from "react";
 import Webcam from "react-webcam";
 import { startHandTracking } from "../utils/handTracker";
-
+import api from "../services/api";
 export default function CertificationSession() {
 
     const location = useLocation();
@@ -81,35 +81,17 @@ export default function CertificationSession() {
 
         try {
 
-            const response =
-                await fetch(
-                    `https://signsync-backend-7m43.onrender.com/certification/${certificationId}/frame`,
-                    {
-                        method: "POST",
+           const response = await api.post(
+    `/certification/${certificationId}/frame`,
+    {
+        landmarks: detection.landmarks,
+        hand_count: detection.hand_count,
+        person_count: detection.person_count,
+        body_visible: detection.body_visible
+    }
+);
 
-                        headers: {
-                            "Content-Type":
-                                "application/json"
-                        },
-
-                        body: JSON.stringify({
-                            landmarks:
-                                detection.landmarks,
-
-                            hand_count:
-                                detection.hand_count,
-
-                            person_count:
-                                detection.person_count,
-
-                            body_visible:
-                                detection.body_visible
-                        })
-                    }
-                );
-
-            const data =
-                await response.json();
+const data = response.data;
 
             if (
                 data?.stable_prediction
@@ -277,16 +259,18 @@ export default function CertificationSession() {
 
                 setLoading(true);
 
-                const response =
-                    await fetch(
-                        `https://signsync-backend-7m43.onrender.com/certification/${certificationId}/submit?predicted_letter=${stablePrediction.prediction}&confidence=${stablePrediction.confidence}`,
-                        {
-                            method: "POST"
-                        }
-                    );
+                const response = await api.post(
+    `/certification/${certificationId}/submit`,
+    null,
+    {
+        params: {
+            predicted_letter: stablePrediction.prediction,
+            confidence: stablePrediction.confidence
+        }
+    }
+);
 
-                const data =
-                    await response.json();
+const data = response.data;
 
                 console.log(
                     "Certification Response:",

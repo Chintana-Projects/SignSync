@@ -848,21 +848,16 @@ class SessionService:
         # DUPLICATE PROTECTION
         # ========================================================
 
-        attempt_id = attempt_data.get(
-            "attempt_id"
-        )
+        attempt_id = attempt_data.get("attempt_id")
 
         if attempt_id:
+            attempt_id = str(attempt_id).strip()
 
-            if session.get(
-                "last_processed_attempt"
-            ) == attempt_id:
-
+            if any(
+                str(item.get("attempt_id", item.get("assessment_id", ""))) == attempt_id
+                for item in session.get("history", [])
+            ):
                 return session
-
-            session["last_processed_attempt"] = (
-                attempt_id
-            )
 
         # ========================================================
         # EXPECTED LETTER

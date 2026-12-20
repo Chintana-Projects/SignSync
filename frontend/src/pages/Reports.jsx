@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import "./Reports.css";
 import { useAuth } from "../context/AuthContext";
-
+import api from "../services/api";
 export default function Reports() {
 
     const [report, setReport] = useState(null);
@@ -37,19 +37,12 @@ export default function Reports() {
                     studentId
                 );
 
-                const response = await fetch(
-    `https://signsync-backend-7m43.onrender.com/assessment/report/${studentId}`
+                const response = await api.get(
+    `/assessment/report/${studentId}`
 );
 
-                if (!response.ok) {
 
-                    throw new Error(
-                        `HTTP error: ${response.status}`
-                    );
-
-                }
-
-                const data = await response.json();
+                const data = response.data;
 
                 console.log(
                     "REPORT DATA:",
@@ -265,24 +258,12 @@ const downloadReport = async () => {
 
     try {
 
-        const response = await fetch(
-    `https://signsync-backend-7m43.onrender.com/assessment/report/${studentId}/export`
+        const response = await api.get(
+    `/assessment/report/${studentId}/export`,
+    { responseType: "blob" }
 );
 
-        if (!response.ok) {
-
-    const text = await response.text();
-
-    console.error(
-        "Backend response:",
-        text
-    );
-
-    throw new Error(
-        `HTTP error: ${response.status}`
-    );
-}
-        const blob = await response.blob();
+const blob = response.data;
 
         const url = window.URL.createObjectURL(blob);
 

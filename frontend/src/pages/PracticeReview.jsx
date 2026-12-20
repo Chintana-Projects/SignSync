@@ -3,7 +3,7 @@ import React, {
     useEffect,
     useState
 } from "react";
-
+import api from "../services/api";
 import ScoreCard from "../components/ScoreCard";
 import ConfidenceChart from "../components/ConfidenceChart";
 import GestureFeedback from "../components/GestureFeedback";
@@ -62,21 +62,11 @@ function PracticeReview({
             setError("");
 
 
-            const response = await fetch(
-                `https://signsync-backend-7m43.onrender.com/review/${sessionId}`
-            );
+            const response = await api.get(
+    `/review/${sessionId}`
+);
 
-
-            if (!response.ok) {
-
-                throw new Error(
-                    "Review API failed"
-                );
-
-            }
-
-
-            const data = await response.json();
+const data = response.data;
 
 
             console.log(

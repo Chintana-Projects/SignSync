@@ -1,55 +1,42 @@
-const API_URL = "https://signsync-backend-7m43.onrender.com/lessons";
+
+import api from "./api";
 
 export const getLessons = async () => {
-    const res = await fetch(`${API_URL}/`);
-    return await res.json();
+    const response = await api.get("/lessons/");
+    return response.data;
 };
 
 export const createLesson = async (lesson) => {
-    const res = await fetch(`${API_URL}/`, {
-        method: "POST",
-        headers: {
-            "Content-Type":
-                "application/json"
-        },
-        body: JSON.stringify(lesson)
-    });
-
-    return await res.json();
+    const response = await api.post("/lessons/", lesson);
+    return response.data;
 };
 
-export const updateLesson = async (
-    id,
-    lesson
-) => {
-    const params =
-        new URLSearchParams({
-            title: lesson.title,
-            description:
-                lesson.description,
-            category:
-                lesson.category
-        });
-
-    const res = await fetch(
-        `${API_URL}/${id}?${params}`,
+export const updateLesson = async (id, lesson) => {
+    const response = await api.put(
+        `/lessons/${id}`,
+        null,
         {
-            method: "PUT"
+            params: {
+                title: lesson.title,
+                description: lesson.description,
+                category: lesson.category
+            }
         }
     );
 
-    return await res.json();
+    return response.data;
 };
 
-export const updateLessonStatus =
-    async (id, isActive) => {
-
-        const res = await fetch(
-            `${API_URL}/${id}/status?is_active=${isActive}`,
-            {
-                method: "PATCH"
+export const updateLessonStatus = async (id, isActive) => {
+    const response = await api.patch(
+        `/lessons/${id}/status`,
+        null,
+        {
+            params: {
+                is_active: isActive
             }
-        );
+        }
+    );
 
-        return await res.json();
-    };
+    return response.data;
+};

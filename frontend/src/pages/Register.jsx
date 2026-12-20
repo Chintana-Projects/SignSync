@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import "../styles/Login.css";
-
+import api from "../services/api";
 function Register() {
   const navigate = useNavigate();
 
@@ -56,30 +56,12 @@ function Register() {
     try {
       setLoading(true);
 
-      const response = await fetch(
-        "https://signsync-backend-7m43.onrender.com/auth/register",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify(requestBody),
-        }
-      );
+      const response = await api.post(
+    "/auth/register",
+    requestBody
+);
 
-      let data = {};
-
-      try {
-        data = await response.json();
-      } catch {
-        data = {};
-      }
-
-      if (!response.ok) {
-        throw new Error(
-          data.detail || "Registration Failed"
-        );
-      }
+const data = response.data;
 
       alert("Registration Successful!");
 

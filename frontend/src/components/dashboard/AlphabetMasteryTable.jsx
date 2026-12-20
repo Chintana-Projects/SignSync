@@ -1,7 +1,8 @@
 import "../../styles/dashboard/AlphabetMastery.css";
 
 export default function AlphabetMasteryTable({
-    alphabetMastery = {}
+    alphabetMastery = {},
+    completedLetters = []
 }) {
     const letters = Array.from(
         { length: 26 },
@@ -50,17 +51,19 @@ export default function AlphabetMasteryTable({
           )
         : 0;
 
-    let statusClass = "not-practiced";
+    const isCompleted = completedLetters.includes(letter);
 
-    if (practiced) {
-        if (accuracy >= 80) {
-            statusClass = "mastered";
-        } else if (accuracy >= 50) {
-            statusClass = "learning";
-        } else {
-            statusClass = "needs-practice";
-        }
+let statusClass = "not-practiced";
+
+if (practiced) {
+    if (isCompleted) {
+        statusClass = "mastered";
+    } else if (accuracy >= 50) {
+        statusClass = "learning";
+    } else {
+        statusClass = "needs-practice";
     }
+}
 
     return (
         <div
@@ -86,15 +89,15 @@ export default function AlphabetMasteryTable({
                 />
             </div>
 
-            <div className="mastery-status">
-                {!practiced
-                    ? "Not practiced"
-                    : accuracy >= 80
-                    ? "Mastered"
-                    : accuracy >= 50
-                    ? "Learning"
-                    : "Practice"}
-            </div>
+           <div className="mastery-status">
+    {!practiced
+        ? "Not practiced"
+        : isCompleted
+        ? "Mastered"
+        : accuracy >= 50
+        ? "Learning"
+        : "Practice"}
+</div>
         </div>
     );
 })}

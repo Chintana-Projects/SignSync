@@ -1,7 +1,7 @@
 
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-
+import api from "../services/api";
 import "./AccessibilityAnalytics.css";
 
 export default function AccessibilityAnalytics() {
@@ -21,17 +21,9 @@ export default function AccessibilityAnalytics() {
                 setLoading(true);
                 setError("");
 
-                const response = await fetch(
-                    "https://signsync-backend-7m43.onrender.com/instructor/dashboard"
-                );
+                const response = await api.get("/instructor/dashboard");
 
-                if (!response.ok) {
-                    throw new Error(
-                        "Failed to load analytics."
-                    );
-                }
-
-                const data = await response.json();
+const data = response.data;
 
                 setDashboard(data);
 
@@ -635,7 +627,7 @@ export default function AccessibilityAnalytics() {
             </section>
 
 
-          
+
 {/* =================================================
     CERTIFICATION MONITORING
 ================================================= */}

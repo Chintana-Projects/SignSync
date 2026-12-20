@@ -4,7 +4,7 @@ import React, {
 } from "react";
 
 import { useAuth } from "../context/AuthContext";
-
+import api from "../services/api";
 
 function ProgressDashboard({
     refresh
@@ -36,34 +36,10 @@ function ProgressDashboard({
             setLoading(true);
 
 
-            const response = await fetch(
-                "https://signsync-backend-7m43.onrender.com/dashboard",
-                {
-                    method: "GET",
-
-                    headers: {
-                        "Authorization": `Bearer ${token}`,
-                        "Content-Type": "application/json"
-                    }
-                }
-            );
+            const response = await api.get("/dashboard");
 
 
-            if (!response.ok) {
 
-                if (response.status === 401) {
-
-                    console.error(
-                        "Dashboard unauthorized - token may be invalid or expired."
-                    );
-
-                }
-
-                throw new Error(
-                    `Dashboard API failed: ${response.status}`
-                );
-
-            }
 
 
             const data = await response.json();
@@ -73,6 +49,9 @@ function ProgressDashboard({
                 "Dashboard Response:",
                 data
             );
+            console.log("COMPLETED LETTERS:", data.profile?.completed_letters);
+            console.log("LESSON PROGRESS:", data.profile?.lesson_progress);
+            console.log("CURRENT LETTER:", data.profile?.current_letter);
 
 
             setProgress(data);
@@ -175,32 +154,31 @@ function ProgressDashboard({
     // COMPLETED LESSONS
     // =====================================
 
-    const completedLetters =
-        profile.completed_letters || [];
+    const completedLetters = profile.completed_letters || [];
+const totalLessons = 26;
 
+const completedLessons = completedLetters.length;
 
-    const totalLessons = 26;
+const practicedLetters = Object.entries(
+    profile.alphabet_mastery || {}
+)
+    .filter(([letter, stats]) => Number(stats?.attempts ?? 0) > 0)
+    .map(([letter]) => letter);
 
+const practicedCount = practicedLetters.length;
 
-    const completedLessons =
-        completedLetters.length;
+const remainingLessons = Math.max(
+    0,
+    totalLessons - completedLessons
+);
 
+const lessonProgress = Math.round(
+    (completedLessons / totalLessons) * 10000
+) / 100;
 
-    const remainingLessons =
-        Math.max(
-            0,
-            totalLessons - completedLessons
-        );
-
-
-    const lessonProgress =
-        Math.round(
-            (
-                completedLessons /
-                totalLessons
-            ) * 10000
-        ) / 100;
-
+const practiceProgress = Math.round(
+    (practicedCount / totalLessons) * 10000
+) / 100;
 
     // =====================================
     // CURRENT LESSON
@@ -327,71 +305,86 @@ function ProgressDashboard({
                 LESSON PROGRESS
             ================================= */}
 
-            <div className="lesson-progress-section">
+<div className="lesson-progress-section">
 
-                <h3>
-                    📚 Alphabet Lessons
-                </h3>
+    <h3>📚 Alphabet Lessons</h3>
 
+    {/* COMPLETED LESSONS */}
 
-                <div className="progress-main">
+    <h4>Completed Lessons</h4>
 
-                    <h1>
-                        {lessonProgress}%
-                    </h1>
+    <div className="progress-main">
+        <h1>{lessonProgress}%</h1>
+    </div>
 
-                </div>
+    <p>
+        <b>{completedLessons}</b> of <b>{totalLessons}</b> lessons completed
+    </p>
 
+    <div
+        className="progress-bar-container"
+        style={{
+            width: "100%",
+            height: "12px",
+            background: "#e5e7eb",
+            borderRadius: "10px",
+            overflow: "hidden"
+        }}
+    >
+        <div
+            style={{
+                width: `${lessonProgress}%`,
+                height: "100%",
+                background: "#4f46e5",
+                borderRadius: "10px",
+                transition: "width 0.4s ease"
+            }}
+        />
+    </div>
 
-                <p>
+    <p>{remainingLessons} lessons remaining</p>
 
-                    <b>
-                        {completedLessons}
-                    </b>
+    <hr />
 
-                    {" "}of{" "}
+    {/* PRACTICE PROGRESS */}
 
-                    <b>
-                        {totalLessons}
-                    </b>
+    <h4>✋ Letters Practised</h4>
 
-                    {" "}lessons completed
+    <div className="progress-main">
+        <h1>{practiceProgress}%</h1>
+    </div>
 
-                </p>
+    <p>
+        <b>{practicedCount}</b> of <b>{totalLessons}</b> letters practised
+    </p>
 
+    <div
+        className="progress-bar-container"
+        style={{
+            width: "100%",
+            height: "12px",
+            background: "#e5e7eb",
+            borderRadius: "10px",
+            overflow: "hidden"
+        }}
+    >
+        <div
+            style={{
+                width: `${practiceProgress}%`,
+                height: "100%",
+                background: "#16a34a",
+                borderRadius: "10px",
+                transition: "width 0.4s ease"
+            }}
+        />
+    </div>
 
-                <div
-                    className="progress-bar-container"
-                    style={{
-                        width: "100%",
-                        height: "12px",
-                        background: "#e5e7eb",
-                        borderRadius: "10px",
-                        overflow: "hidden"
-                    }}
-                >
+    <p>
+        {Math.max(0, totalLessons - practicedCount)} letters not practised yet
+    </p>
 
-                    <div
-                        className="progress-bar"
-                        style={{
-                            width: `${lessonProgress}%`,
-                            height: "100%",
-                            background: "#4f46e5",
-                            borderRadius: "10px",
-                            transition: "width 0.4s ease"
-                        }}
-                    />
+</div>
 
-                </div>
-
-
-                <p>
-
-                    {remainingLessons} lessons remaining
-
-                </p>
-
-            </div>
 
 
             <hr />

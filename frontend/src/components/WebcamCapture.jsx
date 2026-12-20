@@ -6,7 +6,7 @@ import React, {
 
 import RecognitionPanel from "./practice/RecognitionPanel";
 import Webcam from "react-webcam";
-
+const API_URL = import.meta.env.VITE_API_URL || "http://127.0.0.1:8000";
 import {
     startHandTracking
 } from "../utils/handTracker";
@@ -140,7 +140,7 @@ function WebcamCapture({
         try {
 
             const response = await fetch(
-                `https://signsync-backend-7m43.onrender.com/practice/${sessionId}/frame`,
+                `${API_URL}/practice/${sessionId}/frame`,
                 {
                     method: "POST",
 
@@ -520,6 +520,8 @@ function WebcamCapture({
         ) {
             return;
         }
+        const attemptId = crypto.randomUUID();
+        console.log("ATTEMPT ID:", attemptId);
 
 
         const currentResult =
@@ -660,7 +662,7 @@ function WebcamCapture({
         try {
 
             const response = await fetch(
-                `https://signsync-backend-7m43.onrender.com/practice/${sessionId}/attempt`,
+                `${API_URL}/practice/${sessionId}/attempt`,
                 {
                     method: "POST",
 
@@ -669,6 +671,8 @@ function WebcamCapture({
                     },
 
                     body: JSON.stringify({
+                            attempt_id: attemptId,
+
 
                         landmarks:
                             landmarksAtClick,

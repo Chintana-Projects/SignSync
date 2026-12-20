@@ -313,7 +313,7 @@ class AssessmentService:
     )
             session["current_letter"] = current_letter
 
-        
+
 
         self.temporal_buffers[
             session_id
@@ -1009,13 +1009,14 @@ class AssessmentService:
     # ==================================================
 
     def record_attempt(
-        self,
-        db,
-        session_id,
-        landmarks,
-        stable_prediction=None,
-        motion_metrics=None,
-    ):
+    self,
+    db,
+    session_id,
+    landmarks,
+    stable_prediction=None,
+    motion_metrics=None,
+    attempt_id=None,
+):
 
         # ==================================================
         # 1. GET SESSION
@@ -1330,10 +1331,10 @@ class AssessmentService:
         # ==================================================
 
         assessment_id = (
-            str(
-                uuid.uuid4()
-            )[:8].upper()
-        )
+    str(attempt_id).strip()
+    if attempt_id
+    else str(uuid.uuid4()).upper()
+)
 
         try:
 
@@ -1421,8 +1422,8 @@ class AssessmentService:
 
         attempt_data = {
 
-            "assessment_id":
-                assessment_id,
+            "assessment_id": assessment_id,
+"attempt_id": assessment_id,
 
             "student_id":
                 student_id,
@@ -1454,6 +1455,19 @@ class AssessmentService:
             "timestamp":
                 datetime.now().isoformat(),
         }
+        saved_attempt = self.assessment_history.add_attempt(
+            attempt_data
+        )
+
+        if saved_attempt is None:
+            return {
+                "success": True,
+                "message": "Duplicate attempt ignored.",
+                "duplicate": True,
+                "assessment": {
+                    "assessment_id": assessment_id
+                }
+            }
 
         # ==================================================
         # 9. RECORD THROUGH SESSION SERVICE
@@ -1485,13 +1499,13 @@ class AssessmentService:
         # 10. ADD ATTEMPT TO HISTORY
         # ==================================================
 
-        
+
 
         # ==================================================
         # 11. UPDATED PROFILE
         # ==================================================
 
-        
+
 
         session["completed_letters"] = (
             profile.get(
@@ -1524,9 +1538,7 @@ class AssessmentService:
         attempt_data["next_letter"] = (
             session["next_letter"]
         )
-        self.assessment_history.add_attempt(
-                    attempt_data
-                )
+
 
         # ==================================================
         # 12. LEARNING STATE
@@ -1916,14 +1928,14 @@ class AssessmentService:
         self,
         student_id: str
     ):
-        
+
 
         return (
             self.report_service.get_student_report(
                 student_id
             )
         )
-    
+
     def export_student_report(
     self,
     student_id: str

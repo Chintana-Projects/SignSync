@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "../styles/certification.css";
 import { useAuth } from "../context/AuthContext";
-
+import api from "../services/api";
 export default function Certification() {
     const navigate = useNavigate();
 
@@ -32,17 +32,17 @@ const [certificate, setCertificate] = useState(null);
     useEffect(() => {
         async function loadStatus() {
             try {
-                const response = await fetch(
-                    `https://signsync-backend-7m43.onrender.com/certification/status/${studentId}`
-                );
+                const response = await api.get(
+    `/certification/status/${studentId}`
+);
 
-                const data = await response.json();
+const data = response.data;
                 if (data.certificate_id) {
-    const certResponse = await fetch(
-        `https://signsync-backend-7m43.onrender.com/certificate/verify/${data.certificate_id}`
-    );
+   const certResponse = await api.get(
+    `/certificate/verify/${encodeURIComponent(data.certificate_id)}`
+);
 
-    const certData = await certResponse.json();
+const certData = certResponse.data;
 
     if (certData.valid) {
         setCertificate(certData.certificate);
@@ -101,13 +101,11 @@ const assessments = [
                 return;
             }
 
-            const response = await fetch(
-                `https://signsync-backend-7m43.onrender.com/certification/start/${user.id}`,
-                {
-                    method: "POST"
-                }
-            );
-            const data = await response.json();
+            const response = await api.post(
+    `/certification/start/${user.id}`
+);
+
+const data = response.data;
 
             console.log("START RESPONSE:", data);
 
@@ -129,8 +127,8 @@ const assessments = [
     };
 
     // Safely parse displayed progress to ensure React never receives an object
-    const displayProgress = typeof progress === "object" 
-        ? progress?.percentage ?? 0 
+    const displayProgress = typeof progress === "object"
+        ? progress?.percentage ?? 0
         : progress;
 
     // ==========================================

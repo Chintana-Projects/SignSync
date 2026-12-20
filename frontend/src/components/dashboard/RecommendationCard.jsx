@@ -12,10 +12,11 @@ export default function RecommendationCard({
         recommendation.letter ||
         "C";
 
-    const message =
-        recommendation.message ||
-        recommendation.description ||
-        "Next alphabet in learning sequence.";
+   const message =
+    recommendation.reason ||
+    recommendation.message ||
+    recommendation.description ||
+    "Continue practising your next recommended letter.";
     const navigate = useNavigate();
     const priority =
         recommendation.priority || "HIGH";
@@ -115,9 +116,10 @@ export default function RecommendationCard({
                         <span style={reasonDotStyle} />
 
                         <span>
-                            Next alphabet in your
-                            learning sequence
-                        </span>
+    {recommendation.reason
+        ? "Based on your practice performance"
+        : "Next alphabet in your learning sequence"}
+</span>
                     </div>
 
                 </div>

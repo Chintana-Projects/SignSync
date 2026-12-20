@@ -1,16 +1,13 @@
-const API_URL = "https://signsync-backend-7m43.onrender.com";
+
+import api from "./api";
 
 export async function getStudentProgress(studentId) {
     try {
-        const response = await fetch(
-            `${API_URL}/dashboard/progress/${studentId}`
+        const response = await api.get(
+            `/dashboard/progress/${studentId}`
         );
 
-        if (!response.ok) {
-            throw new Error("Failed to fetch progress");
-        }
-
-        return await response.json();
+        return response.data;
 
     } catch (error) {
         console.error("Progress API Error:", error);
@@ -20,15 +17,11 @@ export async function getStudentProgress(studentId) {
 
 export async function getRecommendations(studentId) {
     try {
-        const response = await fetch(
-            `${API_URL}/recommendations/${studentId}`
+        const response = await api.get(
+            `/recommendations/${studentId}`
         );
 
-        if (!response.ok) {
-            throw new Error("Failed to fetch recommendations");
-        }
-
-        return await response.json();
+        return response.data;
 
     } catch (error) {
         console.error("Recommendation API Error:", error);

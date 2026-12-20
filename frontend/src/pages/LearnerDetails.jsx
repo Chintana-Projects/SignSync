@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-
+import api from "../services/api";
 import "../styles/learnerDetails.css";
 
 export default function LearnerDetails() {
@@ -21,19 +21,13 @@ export default function LearnerDetails() {
                 setLoading(true);
                 setError("");
 
-                const response = await fetch(
-                    `https://signsync-backend-7m43.onrender.com/instructor/students/${encodeURIComponent(
-                        learnerId
-                    )}`
-                );
+                const response = await api.get(
+    `/instructor/students/${encodeURIComponent(learnerId)}`
+);
 
-                if (!response.ok) {
-                    throw new Error(
-                        "Failed to fetch learner details."
-                    );
-                }
+const data = response.data;
 
-                const data = await response.json();
+
 
                 const studentId =
                     data.student_id || learnerId;

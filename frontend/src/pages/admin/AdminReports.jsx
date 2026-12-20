@@ -1,5 +1,5 @@
 import { useState } from "react";
-
+import api from "../../services/api";
 export default function AdminReports() {
 
     const [downloading, setDownloading] =
@@ -11,9 +11,12 @@ export default function AdminReports() {
 
             setDownloading(true);
 
-            const response = await fetch(
-                "https://signsync-backend-7m43.onrender.com/admin/reports/export"
-            );
+            const response = await api.get(
+    "/admin/reports/export",
+    {
+        responseType: "blob"
+    }
+);
 
             if (!response.ok) {
                 throw new Error(
@@ -21,8 +24,7 @@ export default function AdminReports() {
                 );
             }
 
-            const blob =
-                await response.blob();
+           const blob = response.data;
 
             const url =
                 window.URL.createObjectURL(blob);

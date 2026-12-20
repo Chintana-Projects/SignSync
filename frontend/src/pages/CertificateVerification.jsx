@@ -1,5 +1,6 @@
 import { useState } from "react";
 import "../styles/certificateVerification.css";
+import api from "../services/api";
 export default function CertificateVerification() {
     const [certificateId, setCertificateId] =
         useState("");
@@ -8,20 +9,21 @@ export default function CertificateVerification() {
         useState(null);
 
     async function verifyCertificate() {
-        try {
-            const response = await fetch(
-                `https://signsync-backend-7m43.onrender.com/certificate/verify/${certificateId}`
-            );
+    try {
+        const response = await api.get(
+            `/certificate/verify/${encodeURIComponent(certificateId.trim())}`
+        );
 
-            const data =
-                await response.json();
+        const data = response.data;
 
-            setResult(data);
-        } catch (err) {
-            console.error(err);
-        }
+        setResult(data);
+    } catch (err) {
+        console.error("Certificate verification error:", err);
+        setResult({
+            valid: false
+        });
     }
-
+}
     return (
 
 <div className="verification-page">
@@ -70,11 +72,11 @@ export default function CertificateVerification() {
                         {result.certificate.student_name}
                     </p>
 
-                   
 
-                    
 
-                    
+
+
+
 
                     <p>
                         <strong>Issued:</strong>{" "}

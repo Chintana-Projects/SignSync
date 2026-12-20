@@ -248,3 +248,56 @@ grid-column:auto;
 .recommendation-card p {
     color: #6b7280;
 }
+/* ============================================
+   MOBILE DASHBOARD RESPONSIVENESS
+============================================ */
+
+@media (max-width: 700px) {
+
+    .dashboard {
+        width: 100%;
+        min-width: 0;
+        overflow-x: hidden;
+    }
+
+    .dashboard-content {
+        width: calc(100% - 64px);
+        max-width: calc(100% - 64px);
+        min-width: 0;
+        overflow-x: hidden;
+    }
+
+    .dashboard-grid {
+        width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 14px;
+        padding: 12px;
+        overflow-x: hidden;
+    }
+
+    .dashboard-grid > * {
+        min-width: 0;
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+
+    .dashboard-grid > :nth-child(1) {
+        grid-column: 1;
+    }
+
+    .dashboard-card,
+    .next-practice-card,
+    .learning-state-card,
+    .recommendation-card,
+    .progress-overview,
+    .weekly-progress,
+    .alphabet-mastery,
+    .recent-practice-history {
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+}

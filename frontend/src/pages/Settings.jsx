@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "./Settings.css";
-
+import api from "../services/api";
 export default function Settings() {
     const navigate = useNavigate();
 
@@ -39,27 +39,15 @@ useEffect(() => {
     async function checkServices() {
 
         try {
+    await api.get("/health");
 
-            const response = await fetch(
-                "https://signsync-backend-7m43.onrender.com/health"
-            );
+    setBackendStatus("Operational");
+    setAiStatus("Operational");
 
-            if (response.ok) {
-
-                setBackendStatus("Operational");
-                setAiStatus("Operational");
-
-            } else {
-
-                setBackendStatus("Offline");
-                setAiStatus("Offline");
-            }
-
-        } catch {
-
-            setBackendStatus("Offline");
-            setAiStatus("Offline");
-        }
+} catch {
+    setBackendStatus("Offline");
+    setAiStatus("Offline");
+}
     }
 
     checkServices();

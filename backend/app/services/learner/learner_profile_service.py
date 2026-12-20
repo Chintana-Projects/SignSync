@@ -2,7 +2,7 @@ import json
 import os
 from datetime import datetime
 from app.services.notification_service import NotificationService
-
+from app.database.progress_store import ProgressStore
 class LearnerProfileService:
 
     # =====================================================
@@ -32,95 +32,45 @@ class LearnerProfileService:
     # =====================================================
 
     def load_profiles(self):
-
-        if not os.path.exists(
-            self.profile_file
-        ):
-            self.profiles = {}
-            return
-
         try:
-
-            with open(
-                self.profile_file,
-                "r",
-                encoding="utf-8"
-            ) as file:
-
-                data = json.load(file)
-
-                if isinstance(data, dict):
-                    self.profiles = data
-
-                else:
-                    self.profiles = {}
-
-        except Exception as e:
-
+            self.profiles = ProgressStore.load_profiles()
             print(
-                "LearnerProfileService Load Error:",
-                e
-            )
-
-            self.profiles = {}
+            "Learner profiles loaded from Neon:",
+            len(self.profiles)
+        )
+        except Exception as e:
+            print("Neon profile loading failed:", e)
+            raise
 
     # =====================================================
     # SAVE PROFILES
     # =====================================================
 
     def save_profiles(self):
-
         try:
-
-            directory = os.path.dirname(
-                self.profile_file
-            )
-
-            if directory:
-
-                os.makedirs(
-                    directory,
-                    exist_ok=True
-                )
-
-            with open(
-                self.profile_file,
-                "w",
-                encoding="utf-8"
-            ) as file:
-
-                json.dump(
-                    self.profiles,
-                    file,
-                    indent=4
-                )
-
+            ProgressStore.save_profiles(self.profiles)
+            print("Learner profiles saved to Neon.")
         except Exception as e:
-
-            print(
-                "LearnerProfileService Save Error:",
-                e
-            )
+            print("Neon profile saving failed:", e)
+            raise
 
     # =====================================================
     # GET PROFILE
     # =====================================================
 
     def get_profile(self, student_id):
-
         student_id = str(student_id)
-
+        self.load_profiles()
         if student_id not in self.profiles:
-
             self.profiles[student_id] = (
-                self._create_default_profile(
-                    student_id
-                )
+            self._create_default_profile(
+                student_id
             )
-
+        )
             self.save_profiles()
-
         return self.profiles[student_id]
+
+
 
     # =====================================================
     # CREATE DEFAULT PROFILE
@@ -1103,33 +1053,39 @@ class LearnerProfileService:
     # DELETE PROFILE
     # =====================================================
 
-    def delete_profile(
-        self,
-        student_id
-    ):
+    def delete_profile(self, student_id):
 
         student_id = str(student_id)
 
         if student_id not in self.profiles:
-
             return False
 
-        del self.profiles[student_id]
+        deleted = ProgressStore.delete_profile(student_id)
 
-        self.save_profiles()
+        if deleted:
+            self.profiles.pop(student_id, None)
 
-        return True
+        return deleted
 
     # =====================================================
     # GET ALL PROFILES
     # =====================================================
 
-    def get_all_profiles(self):
+    def get_profile(self, student_id):
 
-        return list(
-            self.profiles.values()
-        )
+        student_id = str(student_id)
 
+        if student_id not in self.profiles:
+
+            self.profiles[student_id] = (
+                self._create_default_profile(
+                    student_id
+                )
+            )
+
+            self.save_profiles()
+
+        return self.profiles[student_id]
     # =====================================================
     # GET PROFILE COUNT
     # =====================================================
@@ -1139,7 +1095,11 @@ class LearnerProfileService:
         return len(
             self.profiles
         )
-
+    def get_all_profiles(self):
+        self.load_profiles()
+        return list(
+        self.profiles.values()
+    )
     # =====================================================
     # UPDATE PROFILE AFTER ATTEMPT
     # =====================================================
@@ -1524,9 +1484,8 @@ class LearnerProfileService:
             completed_letters = []
 
         letter_is_completed = (
-            letter_attempts >= 3
-            and letter_data["accuracy"] >= 80
-        )
+    letter_data.get("consecutive_correct", 0) >= 3
+)
 
         if (
     letter_is_completed
@@ -1595,7 +1554,7 @@ class LearnerProfileService:
             if (
         current_letter not in self.alphabets
         or current_letter in completed_set
-    ):  
+    ):
                 current_letter = None
                 for letter in self.alphabets:
                     if letter not in completed_set:
